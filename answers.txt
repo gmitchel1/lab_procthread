@@ -1,0 +1,35 @@
+
+Task T1:
+1. How many processes exist after fork()?
+- After fork() 2 processes existed, the parent and the child.
+
+2. Which process prints first: parent or child? Run the program 5 times. Do you see the same
+output everytime?
+- The parent process prints first. After running the process 5 times, my answers changed and increased each time.
+
+Task T2:
+Which process prints first: parent or child? Why?
+- With this process the child printed first. The wait() forces the parent to pause, the child runs and prints first, and then parent prints only after the child exits
+
+Task T3: Parent vs Child Output:
+Which process prints first? Does the outputs interleave or appear in blocks?
+After fork(), both parent and child run concurrently, and the operating system scheduler decides which one gets CPU time first. The output interleaves. Because there is no wait() or synchronization, the parent and child alternate execution unpredictably. 
+
+Task T4: Parent vs Child Output:
+Do you see any changes in the output? Why?
+- Yes, the output changes. When sleep(1) is added inside the loops, the output becomes more clearly interleaved between the parent and child processes. The sleep(1) call causes the currently running process to pause for one second, allowing the operating system scheduler to run the other process.
+
+4.2 Task 1:
+How many processes exist? 
+- There is 1 process. A program starts as a single process.
+
+How many threads exist?
+- 1 main thread, 2 created threads.
+
+Task 2:
+What is the output?
+- The output consists of even numbers (2–20) printed by Thread 1 and odd numbers (1–19) printed by Thread 2.
+
+Task 3:
+Do you see any changes in the output? Why?
+- Yes, the output becomes more clearly interleaved. Adding sleep(1) causes each thread to pause after printing a number, allowing the other thread to run.
